@@ -1,0 +1,530 @@
+@property --verdict-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.playlist-verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas:
+    'intro score'
+    'actions score'
+    'details details';
+  gap: 1.55rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.verdict-intro {
+  grid-area: intro;
+  align-self: end;
+  animation: verdict-enter 420ms ease-out both;
+}
+
+.verdict-intro h1 {
+  margin: 0;
+  color: var(--verdict-accent);
+  font: 800 clamp(3.25rem, 8vw, 7.25rem)/0.89 var(--display-font);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.verdict-note {
+  max-width: 35rem;
+  margin: clamp(1rem, 2.4vw, 1.6rem) 0 0;
+  padding: clamp(0.85rem, 2.3vw, 1.35rem) clamp(1rem, 2.7vw, 1.65rem);
+  border: 1px solid #b29a6b;
+  background: linear-gradient(132deg, #f4ead3, var(--paper) 70%);
+  box-shadow: 3px 4px 0 #17130d, 4px 5px 0 #766444;
+  color: var(--ink);
+}
+
+.verdict-note-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.45rem;
+  color: #725128;
+}
+
+.verdict-note-heading span {
+  height: 1.65rem;
+  font: 700 3.8rem/1 var(--serif-font);
+}
+
+.verdict-note-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #a68b59;
+}
+
+.verdict-note-copy,
+.verdict-note-copy p {
+  margin: 0;
+}
+
+.verdict-note-copy p {
+  font: 400 clamp(1.1rem, 1.9vw, 1.4rem)/1.42 var(--serif-font);
+  text-wrap: pretty;
+}
+
+.verdict-note-copy .verdict-translation {
+  margin-top: 0.68rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed #a68b59;
+  color: #51432c;
+  font: 400 1rem/1.55 system-ui, sans-serif;
+  text-align: start;
+}
+
+.verdict-note-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: 0.65rem;
+  padding-inline-end: 0.3rem;
+}
+
+.verdict-note-signature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font: italic 400 clamp(1rem, 1.6vw, 1.22rem)/1.2 var(--serif-font);
+}
+
+.verdict-note-signature::before {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.verdict-note-seal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(2.45rem, 4vw, 3.05rem);
+  aspect-ratio: 1;
+  transform: rotate(-10deg);
+  border: 3px double #846635;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--verdict-accent) 30%, transparent);
+  color: #5d4521;
+  font: 800 1.05rem/1 var(--display-font);
+}
+
+.verdict-dial {
+  --verdict-progress: var(--verdict-target);
+  grid-area: score;
+  place-self: center;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 24rem);
+  aspect-ratio: 1;
+  padding: 0.28rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--verdict-accent) 0% var(--verdict-progress),
+    var(--line) var(--verdict-progress) 100%
+  );
+  outline: 1px solid var(--line);
+  outline-offset: 0.45rem;
+  animation: verdict-fill 1050ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.verdict-record,
+.verdict-score {
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+
+.verdict-record {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.3rem solid var(--background);
+  filter: grayscale(0.86) sepia(0.22) brightness(0.85);
+  animation: verdict-spin 1050ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.verdict-score {
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  gap: 0.35rem;
+  width: 43%;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 0.25rem var(--paper), inset 0 0 0 0.31rem #8b795052;
+  color: var(--ink);
+  text-align: center;
+  animation: verdict-enter 400ms 160ms ease-out both;
+}
+
+.verdict-score strong {
+  font: 800 clamp(2.4rem, 6vw, 5.2rem)/0.9 var(--display-font);
+}
+
+.verdict-score span {
+  color: #554b36;
+  font-size: 0.875rem;
+}
+
+.verdict-actions {
+  grid-area: actions;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.verdict-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.05rem;
+  padding: 0.65rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.verdict-button:hover {
+  border-color: var(--verdict-accent);
+  background: var(--surface);
+}
+
+.verdict-button-primary {
+  border-color: var(--verdict-accent);
+  background: var(--verdict-accent);
+  color: var(--background);
+}
+
+.verdict-button-primary:hover {
+  background: color-mix(in srgb, var(--verdict-accent) 84%, white);
+}
+
+.verdict-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.verdict-details {
+  grid-area: details;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: 1rem clamp(1.5rem, 4vw, 3.25rem);
+  margin-top: clamp(0.35rem, 2vw, 1.5rem);
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+  animation: verdict-enter 420ms 100ms ease-out both;
+}
+
+.verdict-details h2 {
+  margin: 0;
+  font: italic 400 clamp(1.85rem, 3.5vw, 2.75rem)/1.1 var(--serif-font);
+}
+
+.verdict-insight,
+.verdict-basis {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.verdict-insight {
+  margin: 0.6rem 0 0;
+}
+
+.verdict-basis {
+  margin: 0.8rem 0 0;
+  font-size: 0.875rem;
+}
+
+.overlap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+
+.overlap-card {
+  padding: 0.92rem 1rem;
+}
+
+.overlap-card + .overlap-card {
+  border-inline-start: 1px solid var(--line);
+}
+
+.overlap-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.overlap-heading h3 {
+  margin: 0;
+  font: 800 1.65rem/1 var(--display-font);
+  text-transform: uppercase;
+}
+
+.overlap-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.overlap-heading .overlap-average {
+  color: var(--verdict-accent);
+  font: 800 clamp(2.2rem, 5vw, 3.35rem)/0.95 var(--display-font);
+  white-space: nowrap;
+}
+
+.overlap-meter {
+  height: 0.23rem;
+  overflow: hidden;
+  margin-block: 0.9rem 1rem;
+  background: var(--line);
+}
+
+.overlap-meter > div {
+  height: 100%;
+  background: var(--verdict-accent);
+  transform-origin: left center;
+  animation: overlap-fill 720ms 180ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.overlap-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.overlap-lists > div + div {
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--line);
+}
+
+.overlap-lists dt,
+.overlap-lists span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.overlap-lists dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.55rem;
+  margin: 0.2rem 0 0;
+}
+
+.overlap-lists strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.story-dialog {
+  width: min(100% - 1.5rem, 26rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(0.75rem, 3vw, 1.2rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  overflow: auto;
+}
+
+.story-dialog[open] {
+  animation: verdict-enter 240ms ease-out both;
+}
+
+.story-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.story-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin: 0 0 0.8rem;
+}
+
+.story-heading h2 {
+  margin: 0;
+  font: 800 1.9rem/1 var(--display-font);
+  text-transform: uppercase;
+}
+
+.story-close {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: 1.5rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.story-close:hover {
+  border-color: var(--verdict-accent);
+}
+
+.story-preview {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(62dvh, 35rem);
+  margin-inline: auto;
+  border: 1px solid var(--line);
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.story-actions .verdict-button {
+  flex: 1 0 auto;
+}
+
+.story-placeholder,
+.story-status {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.story-status {
+  margin-bottom: 0;
+}
+
+@keyframes verdict-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+}
+
+@keyframes overlap-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes verdict-fill {
+  from {
+    --verdict-progress: 0%;
+  }
+}
+
+@keyframes verdict-spin {
+  from {
+    opacity: 0.55;
+    transform: rotate(-65deg) scale(0.96);
+  }
+}
+
+@media (max-width: 58rem) {
+  .verdict-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .playlist-verdict {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'score' 'actions' 'details';
+  }
+
+  .verdict-intro h1 {
+    font-size: clamp(3rem, 11vw, 5.5rem);
+    text-wrap: initial;
+  }
+
+  .verdict-dial {
+    width: min(100%, 20rem);
+  }
+}
+
+@media (max-width: 34rem) {
+  .overlap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overlap-card {
+    padding-inline: 0;
+  }
+
+  .overlap-card + .overlap-card {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 30rem) {
+  .playlist-verdict {
+    gap: 1.25rem;
+    padding-block: 2.5rem 2rem;
+  }
+
+  .verdict-actions .verdict-button {
+    flex: 1 0 auto;
+  }
+}
+
+@keyframes verdict-signature-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .verdict-note {
+    animation: verdict-enter 420ms 150ms ease-out both;
+  }
+
+  .verdict-note-signature {
+    animation: verdict-enter 270ms 390ms ease-out both;
+  }
+
+  .verdict-note-signature::before {
+    transform-origin: left center;
+    animation: verdict-signature-line 300ms 450ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verdict-intro,
+  .verdict-dial,
+  .verdict-record,
+  .verdict-score,
+  .verdict-details,
+  .overlap-meter > div,
+  .story-dialog[open] {
+    animation: none;
+  }
+
+  .verdict-button {
+    transition: none;
+  }
+}
