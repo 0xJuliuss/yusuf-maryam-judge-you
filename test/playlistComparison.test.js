@@ -53,6 +53,18 @@ test('a genuine upstream failure still gives a retry message', async (context) =
   assert.match((await response.json()).message, /Try again/)
 })
 
+test('a provider redirect is rejected without following it', async (context) => {
+  let redirectMode
+  const endpoint = await launchComparison(context, (_url, { redirect }) => {
+    redirectMode = redirect
+    return Response.redirect('https://example.com/another-host')
+  })
+
+  const response = await requestLink(endpoint)
+  assert.equal(redirectMode, 'manual')
+  assert.equal(response.status, 502)
+})
+
 test('a public playlist with no comparable tracks gets an empty-playlist response', async (context) => {
   const endpoint = await launchComparison(context, () => Response.json({
     data: [{ id: playlistId, tracks: [] }],

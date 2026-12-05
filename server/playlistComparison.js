@@ -16,7 +16,7 @@ async function fetchTracks(playlistId, apiKey, request, signal) {
     },
     body: JSON.stringify({ playlist: playlistId, limit: 10000 }),
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-    redirect: 'error',
+    redirect: 'manual',
   })
 
   if (response.status === 404) {
