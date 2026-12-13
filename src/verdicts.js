@@ -30,7 +30,7 @@ const verdicts = [
   },
   {
     minimumScore: 0,
-    title: 'NBC MUSIC TASTE',
+    title: 'NPC MUSIC TASTE',
     message: 'Yusuf and Maryam have decided that this is beyond their expertise. Please seek professional help.',
     translation: 'يوسف ومريم قرروا أن حالتك خارج اختصاصهم.',
     accent: '#ffa59b',

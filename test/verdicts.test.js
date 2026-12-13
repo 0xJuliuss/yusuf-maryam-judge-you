@@ -4,7 +4,7 @@ import { getVerdict } from '../src/verdicts.js'
 
 test('the five verdicts use the agreed score ranges', () => {
   const ranges = [
-    [0, 9, 'NBC MUSIC TASTE'],
+    [0, 9, 'NPC MUSIC TASTE'],
     [10, 24, 'EAR BREAKER'],
     [25, 54, 'QUESTIONABLE'],
     [55, 89, 'ACCEPTABLE SPECIMEN'],

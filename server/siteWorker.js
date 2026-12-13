@@ -1,25 +1,11 @@
-import { comparisonPath, createPlaylistComparison } from './playlistComparison.js'
+import { comparisonPath, compareInWorker } from './workerComparison.js'
 import { assets } from 'virtual:site-assets'
-
-let environment
-let compare
-
-function getComparison(env) {
-  const { STRING_API_KEY: apiKey, REFERENCE_PLAYLIST_URL: referenceLink, OWNER_PLAYLIST_URLS: ownerPlaylistLinks } = env
-  if (!environment || environment.apiKey !== apiKey || environment.referenceLink !== referenceLink ||
-      environment.ownerPlaylistLinks !== ownerPlaylistLinks) {
-    environment = { apiKey, referenceLink, ownerPlaylistLinks }
-    // The hosted runtime isolates network operations by request. Share only completed track data.
-    compare = createPlaylistComparison({ ...environment, sharePendingReference: false })
-  }
-  return compare
-}
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url)
     if (pathname === comparisonPath) {
-      return getComparison(env)(request)
+      return compareInWorker(request, env)
     }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {

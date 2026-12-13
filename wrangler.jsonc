@@ -1,0 +1,16 @@
+{
+  "name": "go",
+  "main": "server/cloudflareWorker.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "build": {
+    "command": "npm run build -- --outDir dist/cloudflare-client --emptyOutDir"
+  },
+  "assets": {
+    "directory": "./dist/cloudflare-client",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+}
